@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Redmine : Gestion de projets & API REST</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Titre -->
+        <div class="slide active" data-slide="1">
+            <div class="slide-content">
+                <h1 class="slide-title">Redmine</h1>
+                <h2 class="slide-subtitle">Gestion de projets & API REST</h2>
+                <div class="slide-meta">
+                    <p>Présentation - 10 minutes</p>
+                    <p>Septembre 2025</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Plan -->
+        <div class="slide" data-slide="2">
+            <div class="slide-content">
+                <h1>Plan de la présentation</h1>
+                <div class="plan-list">
+                    <div class="plan-item">
+                        <h3>1. Découverte de Redmine</h3>
+                        <p>Présentation générale et fonctionnalités</p>
+                    </div>
+                    <div class="plan-item">
+                        <h3>2. Architecture & API REST</h3>
+                        <p>Structure technique et endpoints</p>
+                    </div>
+                    <div class="plan-item">
+                        <h3>3. Utilisation pratique</h3>
+                        <p>Authentification, exemples et intégrations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Qu'est-ce que Redmine -->
+        <div class="slide" data-slide="3">
+            <div class="slide-content">
+                <h1>Qu'est-ce que Redmine ?</h1>
+                <div class="intro-grid">
+                    <div class="intro-text">
+                        <p><strong>Redmine</strong> est un outil de gestion de projets web open source développé en Ruby on Rails.</p>
+                        <div class="stats-grid">
+                            <div class="stat-item">
+                                <span class="stat-number">2006</span>
+                                <span class="stat-label">Année de création</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">11,657+</span>
+                                <span class="stat-label">Entreprises utilisatrices</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">6.1%</span>
+                                <span class="stat-label">Part de marché</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">v6.0.6</span>
+                                <span class="stat-label">Version actuelle</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="creator-info">
+                        <h3>Créateur</h3>
+                        <p><strong>Jean-Philippe Lang</strong></p>
+                        <p>Licence GPL v2</p>
+                        <p>Ruby on Rails</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Fonctionnalités principales -->
+        <div class="slide" data-slide="4">
+            <div class="slide-content">
+                <h1>Fonctionnalités principales</h1>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <h3>📊 Gestion de projets</h3>
+                        <p>Multi-projets avec hiérarchie</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>🎫 Suivi des demandes</h3>
+                        <p>Issues avec workflow personnalisable</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>📅 Diagrammes de Gantt</h3>
+                        <p>Planification et suivi temporel</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>📝 Wiki intégré</h3>
+                        <p>Documentation par projet</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>⏱️ Suivi du temps</h3>
+                        <p>Timetracking et rapports</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>🔐 Contrôle d'accès</h3>
+                        <p>Rôles et permissions avancés</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>🔗 Intégration SCM</h3>
+                        <p>Git, SVN, CVS, Bazaar</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>📧 Notifications</h3>
+                        <p>Email et flux RSS</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Architecture technique -->
+        <div class="slide" data-slide="5">
+            <div class="slide-content">
+                <h1>Architecture technique</h1>
+                <div class="architecture-container">
+                    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/fde17f7fbb3c35a342795429f59442a0/74d83e30-3292-4cba-a124-1ee6c3933191/81613cd3.png" alt="Architecture de Redmine" class="architecture-diagram">
+                    <div class="architecture-notes">
+                        <h3>Points clés :</h3>
+                        <ul>
+                            <li>Architecture MVC Ruby on Rails</li>
+                            <li>API REST intégrée nativement</li>
+                            <li>Base de données flexible (MySQL, PostgreSQL, SQLite)</li>
+                            <li>Extensions via plugins</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: API REST Introduction -->
+        <div class="slide" data-slide="6">
+            <div class="slide-content">
+                <h1>L'API REST de Redmine</h1>
+                <div class="api-intro">
+                    <div class="api-description">
+                        <h3>Qu'est-ce que l'API Redmine ?</h3>
+                        <p>Interface RESTful permettant d'interagir avec Redmine depuis des applications externes.</p>
+                        
+                        <h3>Formats supportés :</h3>
+                        <div class="formats">
+                            <span class="format-tag">JSON</span>
+                            <span class="format-tag">XML</span>
+                        </div>
+
+                        <h3>Protocoles :</h3>
+                        <ul>
+                            <li>HTTP/HTTPS</li>
+                            <li>Méthodes REST : GET, POST, PUT, DELETE</li>
+                            <li>Authentification sécurisée</li>
+                        </ul>
+                    </div>
+                    <div class="api-benefits">
+                        <h3>Avantages :</h3>
+                        <ul>
+                            <li>✅ Intégration avec des outils externes</li>
+                            <li>✅ Automatisation des tâches</li>
+                            <li>✅ Développement d'applications personnalisées</li>
+                            <li>✅ Synchronisation de données</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Endpoints et ressources -->
+        <div class="slide" data-slide="7">
+            <div class="slide-content">
+                <h1>Endpoints et ressources disponibles</h1>
+                <div class="endpoints-table">
+                    <div class="table-header">
+                        <span>Ressource</span>
+                        <span>Status</span>
+                        <span>Opérations</span>
+                        <span>Depuis</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Issues</span>
+                        <span class="status stable">Stable</span>
+                        <span>CRUD</span>
+                        <span>v1.0</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Projects</span>
+                        <span class="status stable">Stable</span>
+                        <span>CRUD</span>
+                        <span>v1.0</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Users</span>
+                        <span class="status stable">Stable</span>
+                        <span>CRUD</span>
+                        <span>v1.1</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Time Entries</span>
+                        <span class="status stable">Stable</span>
+                        <span>CRUD</span>
+                        <span>v1.1</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Wiki Pages</span>
+                        <span class="status alpha">Alpha</span>
+                        <span>CRUD</span>
+                        <span>v2.2</span>
+                    </div>
+                    <div class="table-row">
+                        <span>Attachments</span>
+                        <span class="status beta">Beta</span>
+                        <span>Read</span>
+                        <span>v1.3</span>
+                    </div>
+                </div>
+                <p class="note">CRUD = Create, Read, Update, Delete</p>
+            </div>
+        </div>
+
+        <!-- Slide 8: Méthodes d'authentification -->
+        <div class="slide" data-slide="8">
+            <div class="slide-content">
+                <h1>Méthodes d'authentification</h1>
+                <div class="auth-container">
+                    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/fde17f7fbb3c35a342795429f59442a0/1418358d-c8a8-44c4-9188-1fbe660836ec/f3f48f93.png" alt="Méthodes d'authentification" class="auth-diagram">
+                    <div class="auth-examples">
+                        <h3>Exemples d'utilisation :</h3>
+                        <div class="code-example">
+                            <h4>HTTP Header (Recommandé)</h4>
+                            <code>X-Redmine-API-Key: YOUR_TOKEN</code>
+                        </div>
+                        <div class="code-example">
+                            <h4>URL Parameter</h4>
+                            <code>GET /issues.json?key=YOUR_TOKEN</code>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Exemples pratiques -->
+        <div class="slide" data-slide="9">
+            <div class="slide-content">
+                <h1>Exemples pratiques d'utilisation</h1>
+                <div class="examples-container">
+                    <div class="example-block">
+                        <h3>📋 Récupérer les issues</h3>
+                        <pre><code>GET /issues.json?key=YOUR_API_KEY
+
+Response:
+{
+  "issues": [
+    {
+      "id": 1,
+      "subject": "Bug critique",
+      "status": {"name": "Nouveau"},
+      "priority": {"name": "Urgent"}
+    }
+  ]
+}</code></pre>
+                    </div>
+                    <div class="example-block">
+                        <h3>➕ Créer une issue</h3>
+                        <pre><code>POST /issues.json
+Content-Type: application/json
+
+{
+  "issue": {
+    "project_id": 1,
+    "subject": "Test API",
+    "description": "Issue créée via API",
+    "priority_id": 2
+  }
+}</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Intégrations et cas d'usage -->
+        <div class="slide" data-slide="10">
+            <div class="slide-content">
+                <h1>Intégrations et cas d'usage</h1>
+                <div class="integrations-grid">
+                    <div class="integration-item">
+                        <h3>🔄 Synchronisation CI/CD</h3>
+                        <p>Création automatique d'issues lors de builds échoués</p>
+                    </div>
+                    <div class="integration-item">
+                        <h3>📊 Tableaux de bord</h3>
+                        <p>Agrégation de données pour reporting</p>
+                    </div>
+                    <div class="integration-item">
+                        <h3>📱 Applications mobiles</h3>
+                        <p>Clients iOS/Android personnalisés</p>
+                    </div>
+                    <div class="integration-item">
+                        <h3>🤖 Chatbots</h3>
+                        <p>Intégration Slack, Teams, Discord</p>
+                    </div>
+                    <div class="integration-item">
+                        <h3>📧 Email processing</h3>
+                        <p>Création d'issues depuis emails</p>
+                    </div>
+                    <div class="integration-item">
+                        <h3>🔗 Webhooks</h3>
+                        <p>Notifications temps réel vers systèmes externes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Avantages et limitations -->
+        <div class="slide" data-slide="11">
+            <div class="slide-content">
+                <h1>Redmine vs JIRA</h1>
+                <div class="comparison-grid">
+                    <div class="comparison-column">
+                        <h3>✅ Avantages Redmine</h3>
+                        <ul>
+                            <li>Open source & gratuit</li>
+                            <li>Interface simple et épurée</li>
+                            <li>Très personnalisable</li>
+                            <li>Léger et rapide</li>
+                            <li>API REST complète</li>
+                            <li>Contrôle total des données</li>
+                        </ul>
+                    </div>
+                    <div class="comparison-column">
+                        <h3>⚠️ Limitations</h3>
+                        <ul>
+                            <li>Interface moins moderne</li>
+                            <li>Setup technique requis</li>
+                            <li>Support communautaire uniquement</li>
+                            <li>Outils Agile moins avancés</li>
+                            <li>Écosystème de plugins limité</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="recommendation">
+                    <h3>🎯 Recommandation</h3>
+                    <p>Redmine est idéal pour les équipes techniques qui valorisent la simplicité, le contrôle et la personnalisation, particulièrement dans des environnements où l'API est cruciale.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Questions / Conclusion -->
+        <div class="slide" data-slide="12">
+            <div class="slide-content">
+                <h1>Questions & Discussion</h1>
+                <div class="conclusion-content">
+                    <div class="key-takeaways">
+                        <h3>Points clés à retenir :</h3>
+                        <ul>
+                            <li>🎯 <strong>Redmine</strong> : Solution open source mature pour la gestion de projets</li>
+                            <li>🔌 <strong>API REST</strong> : Interface puissante pour intégrations</li>
+                            <li>🛠️ <strong>Flexibilité</strong> : Personnalisation et extensions possibles</li>
+                            <li>💰 <strong>Coût</strong> : Alternative gratuite aux solutions propriétaires</li>
+                        </ul>
+                    </div>
+                    <div class="next-steps">
+                        <h3>Pour aller plus loin :</h3>
+                        <ul>
+                            <li>Documentation officielle : <a href="https://www.redmine.org/projects/redmine/wiki/Rest_api" target="_blank">redmine.org/wiki/Rest_api</a></li>
+                            <li>Installation et configuration</li>
+                            <li>Développement de plugins personnalisés</li>
+                            <li>Migration depuis d'autres outils</li>
+                        </ul>
+                    </div>
+                    <div class="thank-you">
+                        <h2>Merci pour votre attention !</h2>
+                        <p>Des questions ?</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn">❮ Précédent</button>
+            <span class="slide-counter" id="slideCounter">1 / 12</span>
+            <button class="nav-btn" id="nextBtn">Suivant ❯</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
